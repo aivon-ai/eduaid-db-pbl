@@ -841,6 +841,66 @@
     </table></div>
     <div class="box note"><b>💡 한 곳만 고치면 됩니다</b><code class="i">거래처</code> 탭에서 V001의 담당자 이름을 바꿔 보세요. 발주서도 바로 바뀝니다. 확인한 뒤 <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</div>
   </div>
+  <div class="step">
+    <h3><span class="no">★</span>직접 해보기</h3>
+    <p class="goal">🎯 내가 궁금한 것을 <b>진열창</b>으로 직접 만들어 보고, 내 업무의 노선도를 그려 봅니다.</p>
+    <p><b>① 진열창 직접 만들기</b></p>
+    <ol>
+      <li><b>PBL 샘플 데이터 사본</b>에서 왼쪽 아래 <span class="menu">＋</span>를 눌러 새 탭을 만들고, 이름을 <code class="i">도전</code>으로 바꿉니다.</li>
+      <li>문제를 읽고 <b>1등이 누구일지 먼저 맞혀 봅니다.</b></li>
+      <li><span class="menu">복사</span> 버튼 → <code class="i">도전</code> 탭 <b>A1</b> 클릭 → <kbd>Ctrl</kbd>+<kbd>V</kbd> → <kbd>Enter</kbd>.</li>
+      <li>다음 문제는 <b>A1의 수식을 바꿔 넣습니다.</b></li>
+    </ol>
+    <p style="margin-top:18px"><b>문제 1. 어느 지역의 계약금액이 가장 클까요?</b></p>
+    <div class="code"><div class="cap"><span>도전 탭 A1에 붙여넣기</span><button class="copy">복사</button></div><pre>=QUERY(계약!A1:N41,"select D, sum(J) group by D order by sum(J) desc",1)</pre></div>
+    <details class="answer"><summary>🔑 정답 보기 · 먼저 맞혀 본 뒤에 펼치세요</summary>
+      <div class="tbl"><table>
+        <tr><th>지역</th><th>계약금액 합계</th></tr>
+        <tr><td>충남</td><td>131,696,000</td></tr>
+        <tr><td>세종</td><td>75,463,000</td></tr>
+        <tr><td>충북</td><td>44,081,000</td></tr>
+        <tr><td>대전</td><td>42,324,000</td></tr>
+      </table></div>
+    </details>
+    <p style="margin-top:18px"><b>문제 2. 채널별 계약 건수와 금액은?</b></p>
+    <div class="code"><div class="cap"><span>도전 탭 A1에 붙여넣기</span><button class="copy">복사</button></div><pre>=QUERY(계약!A1:N41,"select E, count(A), sum(J) group by E order by sum(J) desc",1)</pre></div>
+    <details class="answer"><summary>🔑 정답 보기 · 먼저 맞혀 본 뒤에 펼치세요</summary>
+      <div class="tbl"><table>
+        <tr><th>채널</th><th>건수</th><th>계약금액 합계</th></tr>
+        <tr><td>S2B</td><td>27</td><td>214,297,000</td></tr>
+        <tr><td>직거래</td><td>4</td><td>37,930,000</td></tr>
+        <tr><td>오픈마켓</td><td>3</td><td>25,227,000</td></tr>
+        <tr><td>입찰</td><td>6</td><td>16,110,000</td></tr>
+      </table></div>
+    </details>
+    <p style="margin-top:18px"><b>문제 3. 금액이 큰 계약 5건은?</b></p>
+    <div class="code"><div class="cap"><span>도전 탭 A1에 붙여넣기</span><button class="copy">복사</button></div><pre>=QUERY(계약!A1:N41,"select A, C, J order by J desc limit 5",1)</pre></div>
+    <details class="answer"><summary>🔑 정답 보기 · 먼저 맞혀 본 뒤에 펼치세요</summary>
+      <div class="tbl"><table>
+        <tr><th>계약번호</th><th>수요기관</th><th>계약금액</th></tr>
+        <tr><td>2026-09-040</td><td>아라초등학교</td><td>25,890,000</td></tr>
+        <tr><td>2026-09-029</td><td>미르중학교</td><td>25,460,000</td></tr>
+        <tr><td>2026-09-010</td><td>늘봄중학교</td><td>24,150,000</td></tr>
+        <tr><td>2026-09-038</td><td>○○구청 교육지원과(가상)</td><td>22,896,000</td></tr>
+        <tr><td>2026-09-032</td><td>대전교육지원청(가상)</td><td>16,170,000</td></tr>
+      </table></div>
+    </details>
+
+    <p style="margin-top:18px"><b>② 내 업무 노선도 만들기</b></p>
+    <p><code class="i">설계</code> 탭의 설계안처럼, <b>내 업무의 시트</b>를 아래 표 모양으로 적어 봅니다. 2~3줄이면 됩니다.</p>
+    <div class="tbl"><table>
+      <tr><th>탭</th><th>한 줄은 무엇 한 건?</th><th>줄마다 다른 번호</th><th>다른 탭과 잇는 번호</th></tr>
+      <tr><td></td><td></td><td></td><td></td></tr>
+    </table></div>
+    <ol>
+      <li><code class="i">도전</code> 탭의 빈 곳(<b>F1</b>부터)에 내 표를 적습니다.</li>
+      <li>짝에게 "이 번호로 어느 탭에 갈아타는지" 설명합니다.</li>
+      <li>Claude에 <b>탭 이름과 열 이름만</b> 적고, 아래 글을 이어 붙여 보냅니다.</li>
+    </ol>
+    <div class="code"><div class="cap"><span>Claude에 보낼 글 (내 탭 이름·열 이름 아래에)</span><button class="copy">복사</button></div><pre>위는 내 업무 시트의 탭 이름과 열 이름이야.
+탭끼리 잇는 번호 중 빠진 것이 있는지 중학생도 알게 알려 줘.</pre></div>
+    <div class="box note"><b>⚠ 넣지 않기</b>실제 거래처 이름, 사람 이름, 금액 같은 <b>실제 값은 AI에게 보내지 않습니다.</b></div>
+  </div>
   <div class="box rest"><b>☕ 쉬어 가기 · AI에게 발주를 맡겼더니?</b>
     <b>질문:</b> 작은 카페의 <b>발주</b>를 AI 점장에게 맡기면 무슨 일이 생길까요? 먼저 옆 사람과 짐작해 보세요.
     <details class="answer"><summary>답 보기 · 짐작해 본 뒤에 펼치세요</summary>
