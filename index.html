@@ -1071,6 +1071,50 @@ function onEdit(e) {
     <div class="box note"><b>💡 왜 코드도 보내나요?</b>AI는 내 화면을 볼 수 없습니다. 오류 글만 보내면 짐작해야 하지만, <b>코드까지 보내면</b> 어느 줄을 고칠지 짚어 줄 수 있습니다. 이 코드에는 탭 이름과 일하는 방법만 있고 금액이나 계좌 같은 값은 없습니다.</div>
     <div class="box ok"><b>✅ 7교시 끝</b>다시 "문제가 없습니다."가 나오고, 검증 메뉴·문제 2건 찾기·변경로그 한 줄까지 해 봤습니다.</div>
   </div>
+  <div class="step">
+    <h3><span class="no">★</span>직접 해보기</h3>
+    <p class="goal">🎯 로봇을 시험해 보고, 새 일을 하나 가르칩니다.</p>
+    <p style="margin-top:14px"><b>① 로봇 시험관</b></p>
+    <ol>
+      <li>아래 표에서 한 줄을 고르고, <b>로봇이 뭐라고 할지 먼저 맞혀 봅니다.</b></li>
+      <li><code class="i">계약</code> 탭을 표대로 고칩니다.</li>
+      <li><span class="menu">검증</span> → <span class="menu">계약 입력 검사</span> → <code class="i">검증결과</code> 탭을 봅니다.</li>
+      <li><code class="i">계약</code> 탭에서 <kbd>Ctrl</kbd>+<kbd>Z</kbd>로 되돌린 뒤 다음 줄로 갑니다.</li>
+    </ol>
+    <div class="tbl"><table>
+      <tr><th>번호</th><th>일부러 틀리기</th></tr>
+      <tr><td>1</td><td><b>J3</b>(계약금액)을 <code class="i">0</code>으로</td></tr>
+      <tr><td>2</td><td><b>J4</b>에 <code class="i">무료</code>라고 입력</td></tr>
+      <tr><td>3</td><td><b>A5</b>(계약번호) 지우기</td></tr>
+      <tr><td>4</td><td><b>H3</b>(수량)을 <code class="i">0</code>으로</td></tr>
+    </table></div>
+    <details class="answer"><summary>🔑 정답 보기 · 먼저 맞혀 본 뒤에 펼치세요</summary>
+      <div class="tbl"><table>
+        <tr><th>번호</th><th>로봇의 대답</th></tr>
+        <tr><td>1</td><td>3행 · 계약금액 · 0 이하 또는 숫자가 아님</td></tr>
+        <tr><td>2</td><td>4행 · 계약금액 · 0 이하 또는 숫자가 아님</td></tr>
+        <tr><td>3</td><td>5행 · 계약번호 · 비어 있음</td></tr>
+        <tr><td>4</td><td><b>문제가 없습니다</b> (수량은 검사하지 않아 못 잡음)</td></tr>
+      </table></div>
+    </details>
+
+    <p style="margin-top:18px"><b>② 로봇에게 새 일 가르치기 (수량 검사)</b></p>
+    <ol>
+      <li><b>Apps Script 편집기</b>의 <code class="i">Code.gs</code>에서 <code class="i">'계약금액'</code>이 적힌 <code class="i">if</code> 줄을 찾습니다.</li>
+      <li>그 줄 <b>맨 끝</b>을 클릭하고 <kbd>Enter</kbd>를 누른 뒤, 아래 한 줄을 붙여 넣습니다.</li>
+      <li><kbd>Ctrl</kbd>+<kbd>S</kbd>로 저장합니다.</li>
+      <li>시트의 <code class="i">계약</code> 탭에서 <b>H3</b>을 <code class="i">0</code>으로 바꾸고 <span class="menu">검증</span> → <span class="menu">계약 입력 검사</span>.</li>
+      <li><code class="i">검증결과</code> 탭에 <b>3행 · 수량</b>이 보이면 성공입니다. <code class="i">계약</code> 탭에서 <kbd>Ctrl</kbd>+<kbd>Z</kbd>로 되돌립니다.</li>
+    </ol>
+    <div class="code"><div class="cap"><span>Code.gs의 계약금액 검사 줄 바로 아래에 넣기</span><button class="copy">복사</button></div><pre>    if (!(Number(r[7]) &gt; 0)) issues.push([line, '수량', '0 이하 또는 숫자가 아님']);</pre></div>
+    <div class="box note"><b>💡 오류가 나면</b>편집기에서 <kbd>Ctrl</kbd>+<kbd>Z</kbd>로 되돌리고 다시 붙여 넣습니다. 그래도 안 되면 <b>G-6</b>의 요청 틀로 AI에게 보여 줍니다.</div>
+    <p style="margin-top:18px"><b>③ 메뉴 이름 바꿔 보기</b></p>
+    <ol>
+      <li><code class="i">Code.gs</code>의 <code class="i">createMenu('검증')</code>에서 <b>검증</b> 글자만 <code class="i">우리팀 검사</code>처럼 바꿉니다. 따옴표(<code class="i">'</code>)는 지우지 않습니다.</li>
+      <li>저장 → 시트에서 <kbd>F5</kbd> → 맨 위 메뉴 이름이 바뀌었는지 봅니다.</li>
+      <li>확인했으면 <b>꼭 다시 검증으로 되돌리고</b> 저장 → <kbd>F5</kbd>.</li>
+    </ol>
+  </div>
 </section>
 
 <!-- ===================== 2회차 8교시 ===================== -->
@@ -1176,6 +1220,33 @@ function saveBatchPdf() {
     <div class="box warn"><b>⚠ 처음에는 10건 이하로</b>너무 많으면 중간에 멈출 수 있습니다(약 6분 제한). 같은 계약을 다시 저장하면 같은 이름의 파일이 하나 더 생깁니다.</div>
   </div>
 
+  <div class="step">
+    <h3><span class="no">★</span>직접 해보기</h3>
+    <p class="goal">🎯 여러 장을 한 번에 저장하고, 내 업무에서 맡길 일을 정해 봅니다.</p>
+    <p style="margin-top:14px"><b>④ PDF 5건 도전</b></p>
+    <ol>
+      <li><code class="i">발주대상</code> 탭에서 <b>A2 아래</b>를 모두 지웁니다. (A1의 제목은 남깁니다.)</li>
+      <li><code class="i">계약</code> 탭 <b>A4:A5</b>(003, 004)를 복사 → <code class="i">발주대상</code> 탭 <b>A2</b>에 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>.</li>
+      <li><code class="i">계약</code> 탭 <b>A9:A11</b>(008, 009, 010)을 복사 → <code class="i">발주대상</code> 탭 <b>A4</b>에 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>.</li>
+      <li><b>몇 건이 저장될지 먼저 맞혀 봅니다.</b></li>
+      <li>맨 위 <span class="menu">발주서</span> 메뉴 → <span class="menu">발주대상 일괄 PDF 저장</span> → <code class="i">발주서_로그</code> 탭을 봅니다.</li>
+    </ol>
+    <details class="answer"><summary>🔑 정답 보기 · 먼저 맞혀 본 뒤에 펼치세요</summary>
+      <p><b>"5건 중 3건 저장"</b> · 008과 009는 매입 기록이 없어 건너뜁니다. 로그에 5줄이 더 생깁니다.</p>
+    </details>
+    <p style="margin-top:18px"><b>⑤ 내 업무 로봇 주문서</b></p>
+    <p>내 업무에서 로봇에게 맡기고 싶은 일을 <b>세 줄</b> 적습니다.</p>
+    <div class="tbl"><table>
+      <tr><th>언제 실행할까?</th><th>무엇을 보고?</th><th>문제면 무엇을 할까?</th></tr>
+      <tr><td></td><td></td><td></td></tr>
+    </table></div>
+    <ol>
+      <li>짝에게 한 줄씩 설명합니다.</li>
+      <li>Claude에 내 세 줄을 적고, 아래 글을 이어 붙여 보냅니다. <b>거래처 이름, 사람 이름, 금액 같은 실제 값은 넣지 않습니다.</b></li>
+    </ol>
+    <div class="code"><div class="cap"><span>Claude에 보낼 글 (내 세 줄 아래에)</span><button class="copy">복사</button></div><pre>위 세 가지 중 자동화하기 쉬운 것부터 순서를 정하고 이유를 알려 줘.
+중학생도 알게 설명하고, 코드는 빼 줘.</pre></div>
+  </div>
   <div class="step" data-id="h4">
     <h3><span class="no">H-4</span>오늘 정리</h3>
     <ul>
